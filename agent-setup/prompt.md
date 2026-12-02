@@ -172,6 +172,9 @@ claimed yet: wait `interval` seconds and run it again. Once it holds an
 `access_token`, use it only by reference, as a bearer for
 https://api.ai-glot.com/v1, for example
 `-H "Authorization: Bearer $(jq -r .access_token ~/.config/ai-glot/token.json)"`.
+With it, follow the translation with `GET /v1/batches/<id>`, where `<id>` is
+`data.batch.id` from `guest.json`. Once its status is `completed`, download the
+file with `GET /v1/batches/<id>/result?format=file`, saved with `curl -o`.
 It lasts 30 days. For a lasting connection, prefer route B or C afterwards: the
 user is signed in, so it takes one click.
 
