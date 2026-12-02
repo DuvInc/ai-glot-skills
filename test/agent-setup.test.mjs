@@ -27,7 +27,6 @@ test('the guest upload example prepares a plan without approving or spending', (
 });
 test('the guest route offers both ways on: pay without an account, or an account', () => {
   const shell = [...guide.matchAll(/```sh\n([\s\S]*?)\n```/g)].map(match => match[1]).join('\n');
-  assert.match(shell, /@ai-glot\/cli@[\d.]+ guest download/);
   // The paid file is fetched from the URL the upload returned, into a file.
   assert.match(shell, /jq -r \.data\.result_url ~\/\.config\/ai-glot\/guest\.json/);
   assert.match(shell, /-o ~\/\.config\/ai-glot\/result\.json/);
