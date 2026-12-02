@@ -13,7 +13,10 @@ test('host configuration examples preserve the distinct MCP schemas', () => {
 test('setup shell examples never invoke a paid or data-changing AI Glot operation', () => {
   const shell = [...guide.matchAll(/```sh\n([\s\S]*?)\n```/g)].map(match => match[1]).join('\n');
   assert.doesNotMatch(shell, /aiglot\s+(batches|glossaries|api)\b/);
-  assert.doesNotMatch(shell, /--key\b|Authorization:|auto.approve|dangerously/);
+  // One header is allowed: the guest route fetches a file its user paid for
+  // with the device code, read from the environment and never written out.
+  const withoutGuestResult = shell.replaceAll('-H "Authorization: Bearer $AIGLOT_DEVICE_CODE"', '');
+  assert.doesNotMatch(withoutGuestResult, /--key\b|Authorization:|auto.approve|dangerously/);
 });
 test('the guest upload example prepares a plan without approving or spending', () => {
   const shell = [...guide.matchAll(/```sh\n([\s\S]*?)\n```/g)].map(match => match[1]).join('\n');
@@ -21,6 +24,15 @@ test('the guest upload example prepares a plan without approving or spending', (
   assert.doesNotMatch(shell, /\/approve\b|approve_translation/);
   // The device code is read from the environment, never pasted literally.
   assert.match(shell, /device_code=\$AIGLOT_DEVICE_CODE/);
+});
+test('the guest route offers both ways on: pay without an account, or an account', () => {
+  const shell = [...guide.matchAll(/```sh\n([\s\S]*?)\n```/g)].map(match => match[1]).join('\n');
+  // The paid file is fetched from the URL the upload returned, into a file.
+  assert.match(shell, /jq -r \.data\.result_url ~\/\.config\/ai-glot\/guest\.json/);
+  assert.match(shell, /-o ~\/\.config\/ai-glot\/result\.json/);
+  assert.match(guide, /pay once without an account/);
+  assert.match(guide, /valid for 24\s+hours|valid 24 hours/);
+  assert.doesNotMatch(guide, /2 hours/);
 });
 test('the guest route never prints a secret', () => {
   const shell = [...guide.matchAll(/```sh\n([\s\S]*?)\n```/g)].map(match => match[1]).join('\n');
