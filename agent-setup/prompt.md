@@ -21,7 +21,8 @@ Reviewed 2026-12-11, CLI 0.6.0.
 ## 1. Already connected?
 
 AI Glot MCP tools or a logged-in CLI (`aiglot auth status`): read the account, then
-section 3. Expired: use its reconnect action. A setup code wins over a CLI login.
+section 3. Expired: use its reconnect action. A setup code wins over a CLI login:
+redeeming it signs that login out.
 
 ## 2. Choose the route
 
