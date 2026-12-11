@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Agent setup, rewritten compact (summary, rules, route table, verify, specifics, failures). A prompt copied from "Connect your AI agent" in the app carries a single-use setup code: `aiglot auth login --setup-code` (CLI 0.6.0) connects with no browser; an older CLI or a refused code falls back to the usual login. Chat apps get a prefilled "Add to Claude" link and the connector steps.
 - Agent setup: the guest route tells the person to tick "Let my agent continue" on the claim page. Since 2026-11-17 the box is off by default, so the claim link alone never connects an agent.
 
 - MCP `approve_translation` requires `expected_plan_revision` (the `plan_revision` returned with the plan); `plan_changed` means re-read and show the plan again. REST keeps it optional and recommended.

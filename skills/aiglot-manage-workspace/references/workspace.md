@@ -6,7 +6,7 @@ Check `aiglot --version` and `aiglot help --json`. The verified published
 version is 0.3.4; use it for PDF/local binary coverage.
 
 ```sh
-npm install --global @ai-glot/cli@0.3.4
+npm install --global @ai-glot/cli@0.6.0
 aiglot --profile my-workspace auth login --scope account:read,usage:read,batches:read,batches:write,batches:create,glossaries:read,glossaries:write,webhooks:write
 aiglot --profile my-workspace auth status --json
 aiglot --profile my-workspace account --json

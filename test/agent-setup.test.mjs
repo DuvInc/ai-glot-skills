@@ -44,3 +44,18 @@ test('the guest route never prints a secret', () => {
   assert.match(shell, /-o ~\/\.config\/ai-glot\/token\.json/);
   assert.match(shell, /umask 077/);
 });
+test('a setup code is redeemed by the CLI, and a refused or unknown one falls back to the usual login', () => {
+  assert.match(guide, /aiglot auth login --setup-code/);
+  assert.match(guide, /does\s+not know `--setup-code`/);
+  assert.match(guide, /never ask for a new code in the chat/);
+});
+test('chat apps get a route that needs no terminal, Claude a prefilled link', () => {
+  const link = guide.match(/\(https:\/\/claude\.ai\/customize\/connectors\?[^)]+\)/)[0].slice(1, -1);
+  const url = new URL(link);
+  assert.equal(url.searchParams.get('modal'), 'add-custom-connector');
+  assert.equal(url.searchParams.get('connectorName'), 'AI Glot');
+  assert.equal(url.searchParams.get('connectorUrl'), 'https://mcp.ai-glot.com/mcp');
+});
+test('the guide stays compact', () => {
+  assert.ok(guide.split('\n').length <= 150, 'agent-setup/prompt.md grew past 150 lines');
+});

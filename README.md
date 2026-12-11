@@ -71,7 +71,7 @@ For a local-file workflow, install the CLI from the official npm package and
 sign in on your machine:
 
 ```sh
-npm install --global @ai-glot/cli@0.3.4
+npm install --global @ai-glot/cli@0.6.0
 aiglot auth login --scope account:read,usage:read,batches:read,batches:write,batches:create,glossaries:read,glossaries:write,webhooks:write
 aiglot account --json
 ```
